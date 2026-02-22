@@ -1,0 +1,54 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: StandardSecurity
+  datasource:
+    url: jdbc:postgresql://localhost:5432/security
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  mvc:
+    format:
+      date: dd-MM-yyyy
+      date-time: dd-MM-yyyy HH:mm:ss
+      time: HH:mm:ss
+
+
+cors:
+  allowed-origins: http://localhost:5173,http://172.19.71.172:4200
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+
+
+oauth2:
+  token-expiration-min: 60
+  clients:
+    - client-id: utility-and-consumer
+      redirect-uris:
+        - "http://localhost:3000/login/oauth2/code/utility-and-consumer"
+        - "http://localhost:3000/authorized"
+      post-logout-uris:
+        - "http://localhost:3000/"
+      scopes:
+        - "openid"
+        - "profile"
+        - "read"

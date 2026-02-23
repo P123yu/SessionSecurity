@@ -17,7 +17,7 @@ public interface AuthService {
     List<String> getFeatures(User user);
     List<String> getRoles(User user);
     Collection<? extends GrantedAuthority> getAuthorities(User user);
-    AuthResponse authenticate(AuthRequest request);
+//    AuthResponse authenticate(AuthRequest request);
 
 
 }

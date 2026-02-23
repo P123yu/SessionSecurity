@@ -10,8 +10,6 @@ spring:
     password: postgres
     driver-class-name: org.postgresql.Driver
 
-
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -31,7 +29,6 @@ spring:
       date-time: dd-MM-yyyy HH:mm:ss
       time: HH:mm:ss
 
-
 cors:
   allowed-origins: http://localhost:5173,http://172.19.71.172:4200
 
@@ -40,9 +37,12 @@ logging:
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql: TRACE
 
-
 oauth2:
+  issuer: http://localhost:5000
+  # MOVED HERE: Now it is easily accessible via @Value("${oauth2.public-key-url}")
+  public-key-url: http://localhost:5000/oauth2/jwks
   token-expiration-min: 60
+
   clients:
     - client-id: utility-and-consumer
       redirect-uris:
@@ -54,5 +54,3 @@ oauth2:
         - "openid"
         - "profile"
         - "read"
-
-

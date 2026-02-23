@@ -5,7 +5,7 @@ import com.security.StandardSecurity.dto.AuthResponse;
 import com.security.StandardSecurity.entity.Feature;
 import com.security.StandardSecurity.entity.User;
 import com.security.StandardSecurity.entity.UserType;
-import com.security.StandardSecurity.jwt.JwtConfig;
+//import com.security.StandardSecurity.jwt.JwtConfig;
 import com.security.StandardSecurity.repository.FeatureRepository;
 import com.security.StandardSecurity.repository.UserRepository;
 import com.security.StandardSecurity.repository.UserTypeRepository;
@@ -36,8 +36,8 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final FeatureRepository featureRepository;
     private final UserTypeRepository userTypeRepository;
-    private final AuthenticationManager authenticationManager;
-    private final JwtConfig jwtConfig;
+//    private  AuthenticationManager authenticationManager;
+//    private final JwtConfig jwtConfig;
 
     @Override
     public User getUserByUsername(String username) {
@@ -117,36 +117,36 @@ public class AuthServiceImpl implements AuthService {
     }
 
 
-    @Override
-    public AuthResponse authenticate(AuthRequest request) {
-
-        if(request == null) {
-            throw new NoSuchElementException("request is null");
-        }
-
-        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
-                request.getUsername(), request.getPassword());
-
-        System.out.println(request.getUsername()+" "+request.getPassword());
-
-        Authentication authentication=authenticationManager.authenticate(usernamePasswordAuthenticationToken);
-
-         User user= userRepository.findByUsernameAndIsActiveTrue(request.getUsername())
-                 .orElseThrow(() -> new UsernameNotFoundException("Username not found"));
-
-        System.out.println(user.getEmail()+" "+user.getPassword()+" "+user.getUsername()+"abcdef");
-
-
-        String jwtToken = jwtConfig.generateToken(user, getFeatures(user), getRoles(user));
-
-        System.out.println(jwtToken+"jwtToken122222");
-
-        return AuthResponse.builder()
-                .message("token")
-                .token(jwtToken).build();
-
-
-    }
+//    @Override
+//    public AuthResponse authenticate(AuthRequest request) {
+//
+//        if(request == null) {
+//            throw new NoSuchElementException("request is null");
+//        }
+//
+//        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
+//                request.getUsername(), request.getPassword());
+//
+//        System.out.println(request.getUsername()+" "+request.getPassword());
+//
+//        Authentication authentication=authenticationManager.authenticate(usernamePasswordAuthenticationToken);
+//
+//         User user= userRepository.findByUsernameAndIsActiveTrue(request.getUsername())
+//                 .orElseThrow(() -> new UsernameNotFoundException("Username not found"));
+//
+//        System.out.println(user.getEmail()+" "+user.getPassword()+" "+user.getUsername()+"abcdef");
+//
+//
+//        String jwtToken = jwtConfig.generateToken(user, getFeatures(user), getRoles(user));
+//
+//        System.out.println(jwtToken+"jwtToken122222");
+//
+//        return AuthResponse.builder()
+//                .message("token")
+//                .token(jwtToken).build();
+//
+//
+//    }
 
 }
 
